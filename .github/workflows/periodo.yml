@@ -1,0 +1,78 @@
+name: Relatório por período
+
+# Só roda quando você aperta "Run workflow" (Actions > Relatório por período), inclusive pelo app do GitHub.
+on:
+  workflow_dispatch:
+    inputs:
+      de:
+        description: "Data inicial AAAA-MM-DD (deixe vazio para usar 'dias')"
+        required: false
+        default: ""
+      ate:
+        description: "Data final AAAA-MM-DD (vazio = hoje)"
+        required: false
+        default: ""
+      dias:
+        description: "Se 'de' estiver vazio: últimos N dias"
+        required: false
+        default: "30"
+      termos:
+        description: "Termos separados por vírgula (opcional). Ex.: cop30, desmatamento"
+        required: false
+        default: ""
+      secao:
+        description: "Seção (opcional): nacional, rio, estados, internacional, regioes, ambiente, ciencia"
+        required: false
+        default: ""
+      email:
+        description: "Enviar por e-mail também?"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jornal
+  cancel-in-progress: false
+
+jobs:
+  relatorio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Gerar relatório
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          IN_DE: ${{ inputs.de }}
+          IN_ATE: ${{ inputs.ate }}
+          IN_DIAS: ${{ inputs.dias }}
+          IN_TERMOS: ${{ inputs.termos }}
+          IN_SECAO: ${{ inputs.secao }}
+          IN_EMAIL: ${{ inputs.email }}
+        run: |
+          args=(periodo --dias "${IN_DIAS:-30}")
+          [ -n "$IN_DE" ]     && args+=(--de "$IN_DE")
+          [ -n "$IN_ATE" ]    && args+=(--ate "$IN_ATE")
+          [ -n "$IN_TERMOS" ] && args+=(--termos "$IN_TERMOS")
+          [ -n "$IN_SECAO" ]  && args+=(--secao "$IN_SECAO")
+          [ "$IN_EMAIL" = "true" ] && args+=(--email)
+          python -m agregador "${args[@]}"
+
+      - name: Guardar no repositório
+        run: |
+          git config user.name "diario-bot"
+          git config user.email "diario-bot@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || git commit -m "Relatório de período"
+          git pull --rebase -q
+          git push

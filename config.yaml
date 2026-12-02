@@ -1,0 +1,266 @@
+# =====================================================================
+#  DIÁRIO AGREGADO — configuração
+#  Edite este arquivo para mudar temas, fontes, tamanho do jornal etc.
+#  (dá para editar direto pelo navegador do celular, no GitHub)
+# =====================================================================
+
+jornal:
+  titulo: "Diário Agregado"
+  fuso: "America/Sao_Paulo"
+  janela_horas: 36            # a edição considera as matérias das últimas N horas
+  max_itens_secao: 8          # histórias por seção
+  max_manchetes: 6            # histórias na primeira página
+  max_por_estado: 2           # histórias por estado (seção "estados")
+  max_por_regiao: 5           # histórias por bloco (Ásia, África, América Latina)
+  max_chars_resumo: 300
+  retencao_edicoes: 60        # quantas edições antigas ficam no site
+  max_itens_por_feed: 60      # lê só os N primeiros itens de cada feed
+  idade_maxima_coleta_horas: 72
+  traduzir_manchetes: false   # true = traduz títulos en/es para pt (Google, não oficial; pode falhar)
+  threads: 12
+  timeout_segundos: 20
+
+agrupamento:
+  limiar_similaridade: 0.30   # 0-1. Maior = grupos mais estritos (menos matérias juntas)
+  limiar_historia: 0.35       # usado no relatório por período para ligar dias seguidos
+
+ranking:
+  # Pontuação de cada história = soma ponderada de 4 critérios (0 a 1 cada)
+  pesos:
+    cobertura: 0.50           # quantas fontes diferentes cobriram (fontes com peso maior contam mais)
+    recencia: 0.20
+    destaque: 0.20            # posição no topo do feed da própria fonte
+    tema: 0.10                # bate com suas palavras prioritárias (abaixo)
+  meia_vida_horas: 14
+  saturacao_fontes: 6         # a partir de ~6 fontes a cobertura já conta 100%
+  escala_destaque: 5
+
+# ---------------------------------------------------------------------
+#  SEÇÕES
+#  palavras     = filtro: só entram matérias que citam algum destes termos
+#                 (vale para fontes marcadas com "filtrar" — ver abaixo)
+#  prioritarias = seus temas de interesse: dão bônus no ranking
+#  Os termos ignoram acento e maiúsculas. "cientist*" = qualquer palavra que comece assim.
+#  ids especiais: "estados" e "regioes" (têm layout próprio). Ordem aqui = ordem no jornal.
+# ---------------------------------------------------------------------
+secoes:
+  nacional:
+    titulo: "Política nacional"
+    palavras: ["congresso", "camara dos deputados", "senado", "planalto", "governo federal",
+               "presidente da republica", "ministro", "ministra", "ministerio", "stf",
+               "supremo tribunal", "tse", "eleicao", "eleicoes", "eleitoral", "partido",
+               "deputado", "deputada", "senador", "senadora", "orcamento", "pec",
+               "cpi", "policia federal", "pgr", "reforma"]
+    prioritarias: ["congresso", "stf", "eleicoes", "orcamento", "reforma"]
+
+  rio:
+    titulo: "Rio de Janeiro"
+    # fontes que não são do Rio precisam citar um destes termos E também um termo político de "estados"
+    palavras: ["rio de janeiro", "alerj", "carioca*", "fluminense*", "niteroi", "baixada fluminense",
+               "governo do estado do rio", "prefeitura do rio", "camara do rio", "tjrj"]
+    exigir: ["estados"]
+    prioritarias: ["alerj", "prefeitura do rio", "governo do estado"]
+
+  estados:
+    titulo: "Política pelos estados"
+    # termos políticos usados nos feeds estaduais (G1 de cada estado)
+    palavras: ["governador", "governadora", "governo do estado", "assembleia legislativa", "prefeito",
+               "prefeita", "prefeitura", "camara municipal", "vereador", "vereadora",
+               "deputado estadual", "deputada estadual", "secretario estadual", "secretaria estadual",
+               "tribunal de contas", "eleicao", "eleicoes", "eleitoral", "partido", "licitacao",
+               "ministerio publico", "tribunal de justica", "cpi", "improbidade", "corrupcao",
+               "alesp", "alerj", "alemg", "alba", "alepe", "alesc", "alep"]
+    prioritarias: ["governador", "assembleia legislativa", "eleicoes"]
+
+  internacional:
+    titulo: "Política internacional"
+    # usado só em fontes marcadas com filtrar: [internacional]
+    palavras: ["guerra", "onu", "otan", "casa branca", "kremlin", "gaza", "ucrania", "oriente medio",
+               "uniao europeia", "cupula", "g20", "brics", "sancoes", "tarifa*", "diplomacia",
+               "geopolit*", "conflito*", "cessar-fogo", "presidente dos estados unidos",
+               "war", "united nations", "nato", "white house", "sanctions", "summit", "ceasefire"]
+    prioritarias: ["onu", "guerra", "cupula", "brics", "cessar-fogo", "ceasefire"]
+
+  regioes:
+    titulo: "Ásia, África e América Latina"
+    prioritarias: []
+    subsecoes:
+      asia:
+        titulo: "Ásia"
+        # Oriente Médio fica em "Política internacional"; para incluí-lo aqui, adicione países abaixo.
+        palavras: ["india", "indiano*", "paquistao", "pakistan", "bangladesh", "sri lanka", "nepal",
+                   "afeganistao", "afghanistan", "china", "chines*", "japao", "japan", "coreia", "korea",
+                   "taiwan", "hong kong", "mongolia", "vietna", "vietnam", "tailandia", "thailand",
+                   "camboja", "cambodia", "laos", "mianmar", "myanmar", "birmania", "filipinas",
+                   "philippines", "indonesia", "malasia", "malaysia", "singapura", "singapore",
+                   "timor", "sudeste asiatico", "southeast asia", "asia central", "central asia",
+                   "asia-pacifico", "asia-pacific", "asia"]
+      africa:
+        titulo: "África"
+        palavras: ["africa", "africano*", "african", "nigeria", "africa do sul", "south africa",
+                   "etiopia", "ethiopia", "quenia", "kenya", "gana", "ghana", "senegal", "mali",
+                   "burkina", "costa do marfim", "ivory coast", "camaroes", "cameroon", "angola",
+                   "mocambique", "mozambique", "uganda", "tanzania", "ruanda", "rwanda", "congo",
+                   "sudao", "sudan", "somalia", "zimbabue", "zimbabwe", "zambia", "namibia",
+                   "botsuana", "botswana", "madagascar", "marrocos", "morocco", "argelia", "algeria",
+                   "tunisia", "libia", "libya", "egito", "egypt", "guine", "guinea", "sahel",
+                   "cabo verde", "sao tome", "togo", "benin", "liberia", "serra leoa", "sierra leone",
+                   "chade"]
+      latam:
+        titulo: "América Latina"
+        # "Brasil" fica de fora de propósito: o foco é conhecer os vizinhos.
+        palavras: ["argentina", "bolivia", "chile", "colombia", "venezuela", "peru", "equador",
+                   "ecuador", "paraguai", "paraguay", "uruguai", "uruguay", "mexico", "cuba", "haiti",
+                   "honduras", "guatemala", "nicaragua", "panama", "costa rica", "el salvador",
+                   "porto rico", "puerto rico", "caribe", "caribbean", "america latina",
+                   "latin america", "latinoamerica", "republica dominicana", "dominican republic"]
+
+  ambiente:
+    titulo: "Meio ambiente"
+    palavras: ["meio ambiente", "ambiental", "clima", "climatic*", "aquecimento global", "desmatamento",
+               "amazonia", "cerrado", "pantanal", "mata atlantica", "queimada*", "biodiversidade",
+               "emissoes", "carbono", "cop30", "cop31", "conferencia do clima", "poluicao",
+               "sustentabilidade", "energia renovavel", "energia solar", "combustiveis fosseis",
+               "unidades de conservacao", "terra indigena", "terras indigenas",
+               "climate", "global warming", "deforestation", "emissions", "biodiversity", "wildfire*",
+               "renewable*", "fossil fuel*", "environment*", "pollution",
+               "cambio climatico", "medio ambiente", "deforestacion", "contaminacion"]
+    prioritarias: ["amazonia", "clima", "desmatamento", "biodiversidade", "cop30", "cop31"]
+
+  ciencia:
+    titulo: "Ciência"
+    palavras: ["cientifico*", "cientista*", "pesquisador*", "pesquisa cientifica", "astronomia",
+               "telescopio", "nasa", "fisica", "quimica", "biologia", "genetic*", "genoma", "vacina*",
+               "cancer", "inteligencia artificial", "fossil", "arqueolog*", "paleontolog*", "satelite",
+               "descoberta cientifica", "revista nature", "revista science", "neurociencia",
+               "scientist*", "researchers", "physics", "chemistry", "genome", "astronom*", "telescope",
+               "vaccine", "archaeolog*", "species", "study finds"]
+    prioritarias: ["genoma", "cancer", "astronomia", "inteligencia artificial"]
+
+# ---------------------------------------------------------------------
+#  FONTES
+#  nome      = nome do veículo (conta como UMA fonte na cobertura)
+#  feed      = rótulo do feed específico (opcional)
+#  secoes    = o feed entra direto nestas seções
+#  filtrar   = o feed só entra nestas seções se a matéria citar as "palavras" da seção
+#  regiao    = asia | africa | latam  (para feeds regionais)
+#  estado    = sigla da UF (feeds estaduais)
+#  peso      = importância na cobertura (padrão 1.0; grandes jornais 1.2)
+#  selo      = aviso exibido ao lado da fonte (ex.: "pública", "estatal")
+#  "# verificar" = endereço de feed que não consegui testar daqui
+#  Feed que falhar não derruba o jornal: aparece no rodapé como "sem resposta".
+# ---------------------------------------------------------------------
+fontes:
+  # ---- Brasil: agências, independentes e grande imprensa ----
+  - {nome: "Agência Brasil", feed: "Política", url: "https://agenciabrasil.ebc.com.br/rss/politica/feed.xml", idioma: pt, secoes: [nacional], selo: "pública"}
+  - {nome: "Agência Brasil", feed: "Justiça", url: "https://agenciabrasil.ebc.com.br/rss/justica/feed.xml", idioma: pt, filtrar: [nacional], selo: "pública"}
+  - {nome: "Agência Brasil", feed: "Geral", url: "https://agenciabrasil.ebc.com.br/rss/geral/feed.xml", idioma: pt, filtrar: [rio, ambiente], selo: "pública"}
+  - {nome: "Agência Brasil", feed: "Internacional", url: "https://agenciabrasil.ebc.com.br/rss/internacional/feed.xml", idioma: pt, secoes: [internacional], filtrar: [regioes], selo: "pública"}
+  - {nome: "Agência Brasil", feed: "Pesquisa e Inovação", url: "https://agenciabrasil.ebc.com.br/rss/pesquisa-e-inovacao/feed.xml", idioma: pt, secoes: [ciencia], selo: "pública"}
+  - {nome: "Brasil de Fato", url: "https://www.brasildefato.com.br/rss.xml", idioma: pt, filtrar: [nacional, rio, internacional, regioes, ambiente, ciencia]}  # verificar
+  - {nome: "CartaCapital", url: "https://www.cartacapital.com.br/feed/", idioma: pt, filtrar: [nacional, rio, internacional, regioes, ambiente, ciencia]}
+  - {nome: "Nexo", url: "https://www.nexojornal.com.br/rss.xml", idioma: pt, filtrar: [nacional, internacional, regioes, ambiente, ciencia]}  # verificar
+  - {nome: "Agência Pública", url: "https://apublica.org/feed/", idioma: pt, filtrar: [nacional, ambiente]}
+  - {nome: "The Intercept Brasil", url: "https://www.intercept.com.br/feed/", idioma: pt, filtrar: [nacional, internacional]}
+  - {nome: "Folha de S.Paulo", feed: "Poder", url: "https://feeds.folha.uol.com.br/poder/rss091.xml", idioma: pt, secoes: [nacional], filtrar: [rio], peso: 1.2}
+  - {nome: "Folha de S.Paulo", feed: "Mundo", url: "https://feeds.folha.uol.com.br/mundo/rss091.xml", idioma: pt, secoes: [internacional], filtrar: [regioes], peso: 1.2}
+  - {nome: "Folha de S.Paulo", feed: "Ambiente", url: "https://feeds.folha.uol.com.br/ambiente/rss091.xml", idioma: pt, secoes: [ambiente], peso: 1.2}
+  - {nome: "Folha de S.Paulo", feed: "Ciência", url: "https://feeds.folha.uol.com.br/ciencia/rss091.xml", idioma: pt, secoes: [ciencia], peso: 1.2}  # verificar
+  - {nome: "G1", feed: "Política", url: "https://g1.globo.com/rss/g1/politica/", idioma: pt, secoes: [nacional], filtrar: [rio], peso: 1.2}
+  - {nome: "G1", feed: "Mundo", url: "https://g1.globo.com/rss/g1/mundo/", idioma: pt, secoes: [internacional], filtrar: [regioes], peso: 1.2}
+  - {nome: "G1", feed: "Natureza", url: "https://g1.globo.com/rss/g1/natureza/", idioma: pt, secoes: [ambiente], peso: 1.2}  # verificar
+  - {nome: "G1", feed: "Ciência e Saúde", url: "https://g1.globo.com/rss/g1/ciencia-e-saude/", idioma: pt, filtrar: [ciencia, ambiente], peso: 1.2}
+  - {nome: "BBC News Brasil", feed: "Internacional", url: "https://feeds.bbci.co.uk/portuguese/internacional/rss.xml", idioma: pt, secoes: [internacional], filtrar: [regioes, ambiente, ciencia], peso: 1.2, selo: "pública"}
+  - {nome: "BBC News Brasil", feed: "Brasil", url: "https://feeds.bbci.co.uk/portuguese/brasil/rss.xml", idioma: pt, filtrar: [nacional, rio, ambiente], peso: 1.2, selo: "pública"}
+  - {nome: "DW Brasil", url: "https://rss.dw.com/xml/rss-br-all", idioma: pt, secoes: [internacional], filtrar: [regioes, ambiente, ciencia], selo: "pública"}  # verificar
+  - {nome: "Opera Mundi", url: "https://operamundi.uol.com.br/rss", idioma: pt, secoes: [internacional], filtrar: [regioes]}  # verificar
+  - {nome: "Le Monde Diplomatique Brasil", url: "https://diplomatique.org.br/feed/", idioma: pt, secoes: [internacional], filtrar: [regioes, ambiente]}
+
+  # ---- Meio ambiente e ciência (Brasil) ----
+  - {nome: "((o))eco", url: "https://oeco.org.br/feed/", idioma: pt, secoes: [ambiente]}
+  - {nome: "Mongabay Brasil", url: "https://brasil.mongabay.com/feed/", idioma: pt, secoes: [ambiente]}
+  - {nome: "Observatório do Clima", url: "https://www.oc.eco.br/feed/", idioma: pt, secoes: [ambiente]}
+  - {nome: "Agência Fapesp", url: "https://agencia.fapesp.br/rss", idioma: pt, secoes: [ciencia]}  # verificar
+  - {nome: "Jornal da USP", url: "https://jornal.usp.br/feed/", idioma: pt, filtrar: [ciencia, ambiente]}
+  - {nome: "Ciência Hoje", url: "https://cienciahoje.org.br/feed/", idioma: pt, secoes: [ciencia]}
+  - {nome: "Pesquisa Fapesp", url: "https://revistapesquisa.fapesp.br/feed/", idioma: pt, secoes: [ciencia]}
+
+  # ---- Grandes jornais internacionais (referência de relevância) ----
+  - {nome: "The Guardian", feed: "World", url: "https://www.theguardian.com/world/rss", idioma: en, secoes: [internacional], filtrar: [regioes], peso: 1.2}
+  - {nome: "The Guardian", feed: "Ásia-Pacífico", url: "https://www.theguardian.com/world/asia-pacific/rss", idioma: en, secoes: [regioes], regiao: asia, peso: 1.2}
+  - {nome: "The Guardian", feed: "África", url: "https://www.theguardian.com/world/africa/rss", idioma: en, secoes: [regioes], regiao: africa, peso: 1.2}
+  - {nome: "The Guardian", feed: "Américas", url: "https://www.theguardian.com/world/americas/rss", idioma: en, filtrar: [regioes], peso: 1.2}
+  - {nome: "The Guardian", feed: "Meio ambiente", url: "https://www.theguardian.com/environment/rss", idioma: en, secoes: [ambiente], peso: 1.2}
+  - {nome: "The Guardian", feed: "Ciência", url: "https://www.theguardian.com/science/rss", idioma: en, secoes: [ciencia], peso: 1.2}
+  - {nome: "The New York Times", feed: "World", url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", idioma: en, secoes: [internacional], filtrar: [regioes], peso: 1.2}
+  - {nome: "The New York Times", feed: "Ásia-Pacífico", url: "https://rss.nytimes.com/services/xml/rss/nyt/AsiaPacific.xml", idioma: en, secoes: [regioes], regiao: asia, peso: 1.2}
+  - {nome: "The New York Times", feed: "África", url: "https://rss.nytimes.com/services/xml/rss/nyt/Africa.xml", idioma: en, secoes: [regioes], regiao: africa, peso: 1.2}
+  - {nome: "The New York Times", feed: "Américas", url: "https://rss.nytimes.com/services/xml/rss/nyt/Americas.xml", idioma: en, filtrar: [regioes], peso: 1.2}
+  - {nome: "The New York Times", feed: "Clima", url: "https://rss.nytimes.com/services/xml/rss/nyt/Climate.xml", idioma: en, secoes: [ambiente], peso: 1.2}
+  - {nome: "The New York Times", feed: "Ciência", url: "https://rss.nytimes.com/services/xml/rss/nyt/Science.xml", idioma: en, secoes: [ciencia], peso: 1.2}
+  - {nome: "BBC News", feed: "World", url: "https://feeds.bbci.co.uk/news/world/rss.xml", idioma: en, secoes: [internacional], filtrar: [regioes], peso: 1.2, selo: "pública"}
+  - {nome: "BBC News", feed: "Ásia", url: "https://feeds.bbci.co.uk/news/world/asia/rss.xml", idioma: en, secoes: [regioes], regiao: asia, peso: 1.2, selo: "pública"}
+  - {nome: "BBC News", feed: "África", url: "https://feeds.bbci.co.uk/news/world/africa/rss.xml", idioma: en, secoes: [regioes], regiao: africa, peso: 1.2, selo: "pública"}
+  - {nome: "BBC News", feed: "América Latina", url: "https://feeds.bbci.co.uk/news/world/latin_america/rss.xml", idioma: en, secoes: [regioes], regiao: latam, peso: 1.2, selo: "pública"}
+  - {nome: "BBC News", feed: "Ciência e Meio ambiente", url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", idioma: en, filtrar: [ambiente, ciencia], peso: 1.2, selo: "pública"}
+  - {nome: "Le Monde", url: "https://www.lemonde.fr/en/rss/une.xml", idioma: en, secoes: [internacional], filtrar: [regioes], peso: 1.2}  # verificar
+  - {nome: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml", idioma: en, secoes: [internacional], filtrar: [regioes, ambiente], selo: "estatal (Catar)"}
+  - {nome: "Science (AAAS)", url: "https://www.science.org/rss/news_current.xml", idioma: en, secoes: [ciencia], peso: 1.2}
+  - {nome: "Nature", url: "https://www.nature.com/nature.rss", idioma: en, secoes: [ciencia], peso: 1.2}  # verificar
+  - {nome: "Mongabay", url: "https://news.mongabay.com/feed/", idioma: en, secoes: [ambiente]}
+  - {nome: "Carbon Brief", url: "https://www.carbonbrief.org/feed/", idioma: en, secoes: [ambiente]}
+
+  # ---- Ásia ----
+  - {nome: "The Hindu", feed: "Índia", url: "https://www.thehindu.com/news/national/feeder/default.rss", idioma: en, secoes: [regioes], regiao: asia}
+  - {nome: "The Hindu", feed: "Internacional", url: "https://www.thehindu.com/news/international/feeder/default.rss", idioma: en, filtrar: [regioes]}
+  - {nome: "Scroll.in", url: "https://feeds.feedburner.com/ScrollinArticles.rss", idioma: en, secoes: [regioes], regiao: asia}  # verificar
+  - {nome: "The Wire", url: "https://thewire.in/rss", idioma: en, secoes: [regioes], regiao: asia}  # verificar
+  - {nome: "Dawn", url: "https://www.dawn.com/feeds/home", idioma: en, secoes: [regioes], regiao: asia}
+  - {nome: "Rappler", url: "https://www.rappler.com/feed/", idioma: en, secoes: [regioes], regiao: asia}
+  - {nome: "The Japan Times", url: "https://www.japantimes.co.jp/feed/", idioma: en, secoes: [regioes], regiao: asia}
+  - {nome: "Hankyoreh", url: "https://english.hani.co.kr/rss/", idioma: en, secoes: [regioes], regiao: asia}  # verificar
+  - {nome: "South China Morning Post", feed: "Ásia", url: "https://www.scmp.com/rss/91/feed", idioma: en, secoes: [regioes], regiao: asia}  # verificar
+  - {nome: "The Diplomat", url: "https://thediplomat.com/feed/", idioma: en, secoes: [regioes], regiao: asia}
+
+  # ---- África ----
+  - {nome: "Daily Maverick", url: "https://www.dailymaverick.co.za/dmrss/", idioma: en, secoes: [regioes], regiao: africa}
+  - {nome: "Mail & Guardian", url: "https://mg.co.za/feed/", idioma: en, secoes: [regioes], regiao: africa}
+  - {nome: "The Continent", url: "https://thecontinent.org/feed/", idioma: en, secoes: [regioes], regiao: africa}  # verificar
+  - {nome: "Africa Is a Country", url: "https://africasacountry.com/feed", idioma: en, secoes: [regioes], regiao: africa}
+  - {nome: "Premium Times", url: "https://www.premiumtimesng.com/feed", idioma: en, secoes: [regioes], regiao: africa}
+  - {nome: "allAfrica", url: "https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf", idioma: en, secoes: [regioes], regiao: africa}  # verificar
+
+  # ---- América Latina ----
+  - {nome: "Página/12", url: "https://www.pagina12.com.ar/rss/portada", idioma: es, secoes: [regioes], regiao: latam}
+  - {nome: "La Jornada", url: "https://www.jornada.com.mx/rss/edicion.xml", idioma: es, secoes: [regioes], regiao: latam}  # verificar
+  - {nome: "El País América", url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/america/portada", idioma: es, secoes: [regioes], regiao: latam, peso: 1.2}
+  - {nome: "MercoPress", url: "https://en.mercopress.com/rss", idioma: en, secoes: [regioes], regiao: latam}  # verificar
+
+  # ---- Política pelos estados: G1 de cada estado (só matérias com termos políticos) ----
+  - {nome: "G1 Rio de Janeiro", url: "https://g1.globo.com/rss/g1/rio-de-janeiro/", idioma: pt, estado: RJ, filtrar: [rio]}
+  - {nome: "G1 Acre", url: "https://g1.globo.com/rss/g1/acre/", idioma: pt, estado: AC, filtrar: [estados]}
+  - {nome: "G1 Alagoas", url: "https://g1.globo.com/rss/g1/alagoas/", idioma: pt, estado: AL, filtrar: [estados]}
+  - {nome: "G1 Amapá", url: "https://g1.globo.com/rss/g1/amapa/", idioma: pt, estado: AP, filtrar: [estados]}
+  - {nome: "G1 Amazonas", url: "https://g1.globo.com/rss/g1/amazonas/", idioma: pt, estado: AM, filtrar: [estados]}
+  - {nome: "G1 Bahia", url: "https://g1.globo.com/rss/g1/bahia/", idioma: pt, estado: BA, filtrar: [estados]}
+  - {nome: "G1 Ceará", url: "https://g1.globo.com/rss/g1/ceara/", idioma: pt, estado: CE, filtrar: [estados]}
+  - {nome: "G1 Distrito Federal", url: "https://g1.globo.com/rss/g1/distrito-federal/", idioma: pt, estado: DF, filtrar: [estados]}
+  - {nome: "G1 Espírito Santo", url: "https://g1.globo.com/rss/g1/espirito-santo/", idioma: pt, estado: ES, filtrar: [estados]}
+  - {nome: "G1 Goiás", url: "https://g1.globo.com/rss/g1/goias/", idioma: pt, estado: GO, filtrar: [estados]}
+  - {nome: "G1 Maranhão", url: "https://g1.globo.com/rss/g1/maranhao/", idioma: pt, estado: MA, filtrar: [estados]}
+  - {nome: "G1 Mato Grosso", url: "https://g1.globo.com/rss/g1/mato-grosso/", idioma: pt, estado: MT, filtrar: [estados]}
+  - {nome: "G1 Mato Grosso do Sul", url: "https://g1.globo.com/rss/g1/mato-grosso-do-sul/", idioma: pt, estado: MS, filtrar: [estados]}
+  - {nome: "G1 Minas Gerais", url: "https://g1.globo.com/rss/g1/minas-gerais/", idioma: pt, estado: MG, filtrar: [estados]}
+  - {nome: "G1 Pará", url: "https://g1.globo.com/rss/g1/para/", idioma: pt, estado: PA, filtrar: [estados]}
+  - {nome: "G1 Paraíba", url: "https://g1.globo.com/rss/g1/paraiba/", idioma: pt, estado: PB, filtrar: [estados]}
+  - {nome: "G1 Paraná", url: "https://g1.globo.com/rss/g1/parana/", idioma: pt, estado: PR, filtrar: [estados]}
+  - {nome: "G1 Pernambuco", url: "https://g1.globo.com/rss/g1/pernambuco/", idioma: pt, estado: PE, filtrar: [estados]}
+  - {nome: "G1 Piauí", url: "https://g1.globo.com/rss/g1/piaui/", idioma: pt, estado: PI, filtrar: [estados]}
+  - {nome: "G1 Rio Grande do Norte", url: "https://g1.globo.com/rss/g1/rio-grande-do-norte/", idioma: pt, estado: RN, filtrar: [estados]}
+  - {nome: "G1 Rio Grande do Sul", url: "https://g1.globo.com/rss/g1/rio-grande-do-sul/", idioma: pt, estado: RS, filtrar: [estados]}
+  - {nome: "G1 Rondônia", url: "https://g1.globo.com/rss/g1/rondonia/", idioma: pt, estado: RO, filtrar: [estados]}
+  - {nome: "G1 Roraima", url: "https://g1.globo.com/rss/g1/roraima/", idioma: pt, estado: RR, filtrar: [estados]}
+  - {nome: "G1 Santa Catarina", url: "https://g1.globo.com/rss/g1/santa-catarina/", idioma: pt, estado: SC, filtrar: [estados]}
+  - {nome: "G1 São Paulo", url: "https://g1.globo.com/rss/g1/sao-paulo/", idioma: pt, estado: SP, filtrar: [estados]}
+  - {nome: "G1 Sergipe", url: "https://g1.globo.com/rss/g1/sergipe/", idioma: pt, estado: SE, filtrar: [estados]}
+  - {nome: "G1 Tocantins", url: "https://g1.globo.com/rss/g1/tocantins/", idioma: pt, estado: TO, filtrar: [estados]}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#8b1e1e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Diário">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Diário Agregado — início</title>
+<style>
+:root{--bg:#f6f1e7;--papel:#fffdf8;--tinta:#1c1a17;--suave:#6b655b;--linha:#d9d1bf;--acento:#8b1e1e;--link:#1d3f72;--chip:#ece4d2}
+@media (prefers-color-scheme:dark){:root{--bg:#14120f;--papel:#1c1a16;--tinta:#ece6d8;--suave:#a39b8b;--linha:#37332b;--acento:#e07a6b;--link:#8fb4ee;--chip:#2a2620}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tinta);font:17px/1.55 Georgia,'Times New Roman',serif;-webkit-text-size-adjust:100%}
+.pagina{max-width:760px;margin:0 auto;background:var(--papel);padding:16px 16px 40px;min-height:100vh}
+@media(min-width:800px){.pagina{margin:24px auto;border:1px solid var(--linha);padding:28px 40px 48px;min-height:0}}
+a{color:var(--link)}
+.cabecalho{text-align:center;border-bottom:3px double var(--tinta);padding-bottom:10px;margin-bottom:6px}
+.cabecalho h1{margin:6px 0 2px;font-size:2.2rem;letter-spacing:.02em;font-weight:700}
+.data{color:var(--suave);font-size:.9rem;font-style:italic;font-family:Georgia,serif}
+nav.indice{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:12px 0 4px;font:600 .8rem/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+nav.indice a{text-decoration:none;color:var(--suave);padding:4px 0}
+h2.secao{font:700 .95rem/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--acento);border-bottom:1px solid var(--tinta);padding-bottom:6px;margin:34px 0 4px}
+h3.sub{font:700 .85rem/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--suave);margin:22px 0 2px}
+.materia{padding:14px 0;border-bottom:1px solid var(--linha)}
+.materia:last-child{border-bottom:0}
+.materia h4{margin:0 0 4px;font-size:1.12rem;line-height:1.3}
+.materia h4 a{color:var(--tinta);text-decoration:none}
+.materia h4 a:hover{text-decoration:underline}
+.manchete h4{font-size:1.45rem}
+.original{display:block;color:var(--suave);font-size:.85rem;font-style:italic;font-weight:400;margin-top:2px}
+.resumo{margin:4px 0 8px;color:var(--tinta);font-size:.97rem}
+.fontes{font:.78rem/1.9 system-ui,sans-serif;color:var(--suave)}
+.fontes a{display:inline-block;background:var(--chip);color:var(--tinta);text-decoration:none;border-radius:11px;padding:0 9px;margin:0 4px 2px 0}
+.fontes a:hover{text-decoration:underline}
+.fontes .selo{font-size:.68rem;color:var(--suave)}
+.badge{font:700 .7rem/1 system-ui,sans-serif;background:var(--acento);color:#fff;border-radius:9px;padding:3px 8px;margin-right:6px;vertical-align:2px}
+.uf{font:700 .78rem/1 system-ui,sans-serif;color:var(--acento);margin-right:6px}
+.estado{margin:12px 0 0}
+.estado>strong{font:700 .85rem/1.4 system-ui,sans-serif}
+.vazio{color:var(--suave);font-style:italic;padding:10px 0}
+.rodape{margin-top:34px;padding-top:12px;border-top:3px double var(--tinta);color:var(--suave);font:.8rem/1.5 system-ui,sans-serif;text-align:center}
+.aviso{background:var(--chip);border-radius:6px;padding:8px 12px;margin:12px 0;font:.82rem/1.45 system-ui,sans-serif}
+.grade{display:grid;grid-template-columns:1fr;gap:4px 24px}
+@media(min-width:620px){.grade.duas{grid-template-columns:1fr 1fr}}
+.termos{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;font:.85rem/1 system-ui,sans-serif}
+.termos span{background:var(--chip);border-radius:12px;padding:5px 10px}
+.termos small{color:var(--suave);margin-left:4px}
+table.t{width:100%;border-collapse:collapse;font:.85rem/1.4 system-ui,sans-serif;margin:8px 0}
+table.t td,table.t th{padding:5px 6px;border-bottom:1px solid var(--linha);text-align:left}
+table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
+svg.graf{width:100%;height:auto;display:block;margin:8px 0}
+svg.graf .barra{fill:var(--acento)}
+svg.graf text{fill:var(--suave);font:10px system-ui,sans-serif}
+.lista-edicoes a{display:block;padding:10px 0;border-bottom:1px solid var(--linha);text-decoration:none;font-size:1.02rem}
+.lista-edicoes small{color:var(--suave);font-family:system-ui,sans-serif}
+</style></head><body><div class="pagina"><header class="cabecalho"><h1>Diário Agregado</h1><div class="data">suas notícias, agregadas</div></header><h2 class="secao">Edições</h2><div class="lista-edicoes"><p class="vazio">Ainda não há edições.</p></div><div class="rodape">Dica: no celular, use “Adicionar à tela inicial” no menu do navegador.</div></div></body></html>

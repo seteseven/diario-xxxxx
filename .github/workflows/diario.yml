@@ -1,0 +1,48 @@
+name: Edição diária
+
+on:
+  schedule:
+    # Horário em UTC (Brasília = UTC-3). 07:20 UTC = 04:20 em Brasília: com os atrasos
+    # normais do GitHub (10 a 30 min), a edição fica pronta por volta das 5h.
+    - cron: "20 7 * * *"
+    # Para ter também a edição das 18h, tire o "#" da linha abaixo (20:20 UTC = 17:20 em Brasília):
+    # - cron: "20 20 * * *"
+  workflow_dispatch:   # botão "Run workflow" (funciona pelo app do GitHub no celular)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jornal
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Gerar edição (e enviar e-mail, se configurado)
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: python -m agregador diario --debug-feeds
+
+      - name: Guardar no repositório (alimenta o site e o histórico)
+        run: |
+          git config user.name "diario-bot"
+          git config user.email "diario-bot@users.noreply.github.com"
+          git add dados docs
+          git diff --cached --quiet || git commit -m "Edição $(date -u +%F)"
+          git pull --rebase -q
+          git push
